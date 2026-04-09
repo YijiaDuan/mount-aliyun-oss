@@ -222,9 +222,3 @@ A: 告诉 Claude 你想挂到哪,它会在生成 rclone 命令和 LaunchAgent pl
 ## License
 
 [MIT](LICENSE) © Yijia Duan
-
----
-
-## 致谢
-
-README 的结构和观感借鉴了 [**therealXiaomanChu/ex-skill**](https://github.com/therealXiaomanChu/ex-skill)(把前任蒸馏成 AI Skill,3.9k★)—— 一个把 skill 作为**情感产品**来打磨的高星项目,它让我意识到 SKILL.md 是给 AI 看的,README 是给人看的,两者的目标受众不同,文风也应该不同。这个 repo 的技术内容是原创的,但叙事节奏照着它的骨架走。

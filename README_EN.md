@@ -222,9 +222,3 @@ A: Tell Claude where you want it; it substitutes the path into both the rclone c
 ## License
 
 [MIT](LICENSE) © Yijia Duan
-
----
-
-## Credits
-
-The README structure and tone are adapted from [**therealXiaomanChu/ex-skill**](https://github.com/therealXiaomanChu/ex-skill) — a 3.9k★ project that treats a Claude skill as an emotional product. It drove home the lesson that SKILL.md is written for an AI while README.md is written for a human, and the two deserve different voices. The technical content of this repo is original, but the narrative skeleton follows its lead.
