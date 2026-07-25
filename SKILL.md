@@ -73,12 +73,12 @@ That single line is the entire reason this skill exists. If you forget it and tr
 
 You need exactly two things from the user, both safe to discuss in chat:
 
-- **Bucket name** (e.g. `yijia-test-1`)
+- **Bucket name** (e.g. `my-archive-1`)
 - **Region endpoint** — common ones:
-  - 华东1(杭州): `oss-cn-hangzhou.aliyuncs.com`
-  - 华东2(上海): `oss-cn-shanghai.aliyuncs.com`
-  - 华北2(北京): `oss-cn-beijing.aliyuncs.com`
-  - 华南1(深圳): `oss-cn-shenzhen.aliyuncs.com`
+  - 华东1（杭州）：`oss-cn-hangzhou.aliyuncs.com`
+  - 华东2（上海）：`oss-cn-shanghai.aliyuncs.com`
+  - 华北2（北京）：`oss-cn-beijing.aliyuncs.com`
+  - 华南1（深圳）：`oss-cn-shenzhen.aliyuncs.com`
 
 Do **not** ask for AK/SK in chat. The user fills those into the file directly in step 2.
 
@@ -102,7 +102,7 @@ chmod 600 ~/.config/rclone/rclone.conf
 
 Substitute the endpoint to match the user's region. Then tell the user:
 
-> 打开 `~/.config/rclone/rclone.conf`,把 `YOUR_ACCESS_KEY_ID` 和 `YOUR_ACCESS_KEY_SECRET` 换成你的真实 key,**别发给我**。建议用 RAM 子账号,只授这个 bucket 的读写权限。填好了回我一声。
+> 打开 `~/.config/rclone/rclone.conf`，把 `YOUR_ACCESS_KEY_ID` 和 `YOUR_ACCESS_KEY_SECRET` 换成你的真实 key，**别发给我**。建议用 RAM 子账号，只授这个 bucket 的读写权限。填好了回我一声。
 
 Wait for explicit confirmation. Do **not** proceed without it.
 
@@ -297,7 +297,7 @@ brew uninstall rclone
 - **Don't use the mount as a git working tree, SQLite database, build output dir, or anything with heavy random writes.** Each small write is a request, requests cost money, and the NFS lock semantics differ from local disk in ways that cause subtle corruption. Cold archive only.
 - **Object storage has no real directories.** `mkdir foo` from the mount point does nothing visible in the OSS console until you put a file in it. This is normal; don't try to "fix" it.
 - **`launchctl load` is deprecated.** Use `bootstrap` / `bootout`. The old verbs return success even when the agent fails to start.
-- **`~` does not expand inside plist `<string>` elements.** Always use absolute paths like `/Users/yijia/OSSDrive`.
+- **`~` does not expand inside plist `<string>` elements.** Always use the fully expanded absolute path, e.g. `/Users/<username>/OSSDrive` — resolve it with `echo $HOME` rather than hardcoding a name.
 - **`KeepAlive=true` means manual `umount` will be undone within seconds** by launchd. To genuinely stop the mount, `bootout` the agent first.
 - **Credentials in chat are credentials in conversation history.** If the user pasted AK/SK in chat (or in a file diff that was sent to the model), make rotating them part of the deliverable. Not optional.
 - **The 1.0 PiB capacity reported by `df`** is a virtual number rclone fabricates because OSS has no fixed quota. Don't be alarmed; don't surface it as a feature either.
